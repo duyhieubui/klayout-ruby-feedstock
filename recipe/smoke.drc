@@ -1,0 +1,6 @@
+left = polygon_layer
+right = polygon_layer
+left.insert(RBA::Box.new(0, 0, 100, 100))
+right.insert(RBA::Box.new(10, 10, 90, 90))
+raise "Ruby DRC geometry operations failed" if (left ^ right).is_empty?
+raise "Ruby DRC geometry operations failed" unless (left ^ left).is_empty?

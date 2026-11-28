@@ -1,0 +1,45 @@
+schema_version: 1
+package:
+  name: klayout-ruby
+  version: "0.30.14"
+source:
+  url: https://github.com/KLayout/klayout/archive/refs/tags/v0.30.14.tar.gz
+  sha256: 46feb5fb47a18c7325c5af86d0be044e06c46d3b71c88c1687272d3347a75a4e
+build:
+  number: 0
+  skip: not (linux and x86_64)
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - ${{ stdlib('c') }}
+    - make
+  host:
+    - ruby
+    - qt6-main
+    - qt6-multimedia
+    - libgl-devel
+    - libopengl-devel
+    - libpng
+    - libcurl
+    - expat
+    - zlib
+    - libgit2
+  run:
+    - ${{ pin_compatible('ruby', upper_bound='x.x') }}
+tests:
+  - script:
+      - ruby --version
+      - QT_QPA_PLATFORM=offscreen klayout-ruby -b -r smoke.drc
+    files:
+      recipe:
+        - smoke.drc
+about:
+  homepage: https://www.klayout.de/
+  repository: https://github.com/KLayout/klayout
+  summary: Ruby-enabled KLayout executable for DRC and XOR runsets
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+extra:
+  recipe-maintainers:
+    - duyhieubui
