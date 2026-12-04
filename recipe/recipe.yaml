@@ -6,20 +6,26 @@ source:
   url: https://github.com/KLayout/klayout/archive/refs/tags/v0.30.14.tar.gz
   sha256: 46feb5fb47a18c7325c5af86d0be044e06c46d3b71c88c1687272d3347a75a4e
 build:
-  number: 0
-  skip: not (linux and x86_64)
+  number: 1
+  skip: not (x86_64 and (linux or win))
 requirements:
   build:
     - ${{ compiler('c') }}
     - ${{ compiler('cxx') }}
     - ${{ stdlib('c') }}
-    - make
+    - if: win
+      then: jom
+      else: make
   host:
-    - ruby
+    - if: win
+      then: ruby 3.4.*
+      else: ruby
     - qt6-main
     - qt6-multimedia
-    - libgl-devel
-    - libopengl-devel
+    - if: linux
+      then:
+        - libgl-devel
+        - libopengl-devel
     - libpng
     - libcurl
     - expat
@@ -30,7 +36,11 @@ requirements:
 tests:
   - script:
       - ruby --version
-      - QT_QPA_PLATFORM=offscreen klayout-ruby -b -r smoke.drc
+      - if: win
+        then:
+          - set "QT_QPA_PLATFORM=offscreen"
+          - call klayout-ruby -b -r smoke.drc
+        else: QT_QPA_PLATFORM=offscreen klayout-ruby -b -r smoke.drc
     files:
       recipe:
         - smoke.drc

@@ -1,0 +1,28 @@
+c_compiler:
+- vs
+c_compiler_version:
+- '2022'
+c_stdlib:
+- vs
+channel_sources:
+- conda-forge
+channel_targets:
+- duyhieu conda-forge
+cxx_compiler:
+- vs
+cxx_compiler_version:
+- '2022'
+expat:
+- '2'
+libcurl:
+- '8'
+libgit2:
+- '1.9'
+libpng:
+- '1.6'
+qt6_main:
+- '6.11'
+target_platform:
+- win-64
+zlib:
+- '1'
