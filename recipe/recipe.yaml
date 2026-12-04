@@ -6,7 +6,7 @@ source:
   url: https://github.com/KLayout/klayout/archive/refs/tags/v0.30.14.tar.gz
   sha256: 46feb5fb47a18c7325c5af86d0be044e06c46d3b71c88c1687272d3347a75a4e
 build:
-  number: 1
+  number: ${{ 2 if win else 1 }}
   skip: not (x86_64 and (linux or win))
 requirements:
   build:
@@ -20,8 +20,13 @@ requirements:
     - if: win
       then: ruby 3.4.*
       else: ruby
-    - qt6-main
-    - qt6-multimedia
+    - if: win
+      then:
+        - qt6-main 6.12.*
+        - qt6-multimedia 6.12.*
+      else:
+        - qt6-main
+        - qt6-multimedia
     - if: linux
       then:
         - libgl-devel
